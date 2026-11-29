@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="85%">
+      <stop offset="0" stop-color="#15386a"/>
+      <stop offset="1" stop-color="#050b1c"/>
+    </radialGradient>
+    <radialGradient id="earth" cx="35%" cy="25%" r="85%">
+      <stop offset="0" stop-color="#20708a"/>
+      <stop offset="1" stop-color="#08203a"/>
+    </radialGradient>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0">
+      <stop offset="0" stop-color="#8ff0d6" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#8ff0d6" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#8ff0d6" stroke-opacity=".07"/>
+    </pattern>
+    <clipPath id="earthClip"><circle cx="1300" cy="1260" r="760"/></clipPath>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <g fill="#fff" fill-opacity=".6">
+    <circle cx="200" cy="90" r="1.5"/><circle cx="430" cy="150" r="1.2"/>
+    <circle cx="640" cy="60" r="1.5"/><circle cx="900" cy="210" r="1.2"/>
+    <circle cx="1180" cy="80" r="1.5"/><circle cx="1480" cy="130" r="1.2"/>
+    <circle cx="300" cy="560" r="1.2"/><circle cx="1500" cy="420" r="1.5"/>
+  </g>
+
+  <!-- Globe -->
+  <circle cx="1300" cy="1260" r="775" fill="none" stroke="#5ad2ff" stroke-opacity=".12" stroke-width="14"/>
+  <circle cx="1300" cy="1260" r="760" fill="url(#earth)"/>
+  <g clip-path="url(#earthClip)" fill="none" stroke="#8ff0d6" stroke-opacity=".22">
+    <ellipse cx="1300" cy="1260" rx="250" ry="760"/>
+    <ellipse cx="1300" cy="1260" rx="500" ry="760"/>
+    <line x1="1300" y1="500" x2="1300" y2="2020"/>
+    <ellipse cx="1300" cy="640" rx="439" ry="60"/>
+    <ellipse cx="1300" cy="780" rx="589" ry="80"/>
+    <ellipse cx="1300" cy="940" rx="689" ry="90"/>
+  </g>
+  <circle cx="1300" cy="1260" r="760" fill="none" stroke="#8ff0d6" stroke-opacity=".6" stroke-width="2"/>
+
+  <!-- Orbit and satellite -->
+  <path d="M-40 260 C300 40 1100 -20 1700 300" fill="none" stroke="#8ff0d6" stroke-opacity=".45" stroke-dasharray="8 10"/>
+  <g transform="translate(1025 94) rotate(8) scale(1.3)">
+    <rect x="-64" y="-8" width="44" height="16" fill="#1f5f9e" stroke="#a9d8ff"/>
+    <rect x="20" y="-8" width="44" height="16" fill="#1f5f9e" stroke="#a9d8ff"/>
+    <path d="M-49 -8V8M-34 -8V8M34 -8V8M49 -8V8" stroke="#a9d8ff" stroke-opacity=".7"/>
+    <rect x="-14" y="-11" width="28" height="22" rx="3" fill="#dcefff"/>
+    <path d="M0 -11V-24" stroke="#dcefff" stroke-width="2"/>
+    <circle cx="0" cy="-26" r="3.5" fill="#8ff0d6"/>
+    <path d="M-8 11L-14 22H14L8 11Z" fill="#8ff0d6" fill-opacity=".3"/>
+  </g>
+
+  <!-- Fourier: square wave and its fundamental sine -->
+  <g fill="none" stroke-width="2">
+    <path d="M0 360V320H80V400H160V320H240V400H320V320H400V400H480V320H560" stroke="url(#fade)" stroke-dasharray="6 6" opacity=".7"/>
+    <path d="M0 360Q40 258 80 360T160 360T240 360T320 360T400 360T480 360T560 360" stroke="url(#fade)"/>
+  </g>
+
+  <!-- Fourier spectrum bars -->
+  <g fill="#8ff0d6" fill-opacity=".55">
+    <rect x="1230" y="304" width="20" height="96"/>
+    <rect x="1270" y="368" width="20" height="32"/>
+    <rect x="1310" y="381" width="20" height="19"/>
+    <rect x="1350" y="386" width="20" height="14"/>
+    <rect x="1390" y="389" width="20" height="11"/>
+  </g>
+  <path d="M1215 400H1430" stroke="#cdeee4" stroke-opacity=".4"/>
+
+  <!-- Spectral signature (vegetation) -->
+  <path d="M90 650V800H480" fill="none" stroke="#cdeee4" stroke-opacity=".35"/>
+  <path d="M100 790C125 788 135 770 150 772C165 774 170 790 185 792C200 794 205 720 225 706L300 704C315 704 325 740 345 748C360 752 365 730 385 726C410 722 430 745 460 760" fill="none" stroke="#8ff0d6" stroke-width="3"/>
+
+  <!-- Labels and equations -->
+  <g font-family="Arial, sans-serif" font-size="16" fill="#cdeee4" fill-opacity=".55" letter-spacing="1">
+    <text x="100" y="640">SPECTRAL SIGNATURE · VEGETATION</text>
+    <text x="100" y="822">wavelength →</text>
+    <text x="1230" y="430">|F(ξ)| · FREQUENCY SPECTRUM</text>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="22" fill="#cdeee4" fill-opacity=".6">
+    <text x="60" y="450">f(x) ≈ (4/π) Σ sin((2k−1)x) / (2k−1)</text>
+    <text x="60" y="490">F(ξ) = ∫ f(x) e^(−2πixξ) dx</text>
+    <text x="100" y="865">NDVI = (NIR − Red) / (NIR + Red)</text>
+  </g>
+</svg>
